@@ -278,7 +278,8 @@ function Header({ page, theme, setTheme, dark, setDark, navigate, menuOpen, setM
                 ref={themeButtonRef}
                 type="button"
                 aria-label="Choose color theme"
-                aria-controls="portfolio-theme-menu"
+                aria-haspopup="menu"
+                aria-controls={themeOpen ? "portfolio-theme-menu" : undefined}
                 aria-expanded={themeOpen}
                 onClick={() => setThemeOpen((open) => !open)}
               >
