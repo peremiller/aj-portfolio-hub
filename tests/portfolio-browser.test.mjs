@@ -79,7 +79,10 @@ try {
       try {
         await page.goto(`${base}/applications`, { waitUntil: "networkidle" });
         const opener = page.getByRole("button", { name: "Choose color theme" });
+        assert.equal(await opener.getAttribute("aria-haspopup"), "menu");
+        assert.equal(await opener.getAttribute("aria-controls"), null, "closed menu has no dangling ID reference");
         await opener.click();
+        assert.equal(await opener.getAttribute("aria-controls"), "portfolio-theme-menu");
         const menu = page.getByRole("menu", { name: "Color theme" });
         assert.equal(await menu.isVisible(), true);
         assert.equal(await opener.getAttribute("aria-expanded"), "true");
