@@ -2,7 +2,7 @@
 
 [Open the student project planner](https://fairshare-study.ajmillertperez562.chatgpt.site)
 
-Maya has seven hours of work and five hours free. Can her group move two assignments without giving up the research she volunteered for? Try **Balance workload** in the campus garden example. The busiest student's load falls from 140% to 83% of available time.
+Maya has seven hours of work and five hours free. Can her group redistribute assignments without giving up the research she volunteered for? Try **Balance workload** in the campus garden example. The busiest student's load falls from 140% to 83% of available time.
 
 ## Run locally
 
