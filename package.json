@@ -1,0 +1,1 @@
+{"type":"module","scripts":{"dev":"node preview.js","test":"node --test test.js","build":"node build.js","pretest":"node build.js","relay":"node build.js && node relay-test.js"},"devDependencies":{"miniflare":"4.20260730.0"},"name":"sibyl-witness-line","license":"MIT OR Apache-2.0","version":"1.0.0"}

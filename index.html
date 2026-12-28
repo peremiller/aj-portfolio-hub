@@ -1,0 +1,46 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>SIBYL · The Witness Line</title>
+<style>
+*{box-sizing:border-box}body{background:#100e14;color:#f9efe9;font:17px/1.5 system-ui;margin:0}header,footer,main{width:min(1160px,90%);margin:auto}header,footer,.row,form{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{padding:24px 0;border-bottom:1px solid #44353f}footer{border-top:1px solid #44353f;border-bottom:0;flex-wrap:wrap}b,small,.tag,footer{font:14px monospace;letter-spacing:.09em;color:#e7bbbc}b{font:bold 20px system-ui;letter-spacing:.23em;color:white}main{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;min-height:calc(100svh - 165px);padding:45px 0}section{text-align:center}canvas{width:min(100%,46vh);display:block;margin:auto;aspect-ratio:1}h1{font:normal clamp(44px,5vw,74px)/1 Georgia;letter-spacing:-.05em;margin:10px 0 18px}p{color:#c6b8c1;margin:0 auto;max-width:420px}button,input{color:inherit;font:inherit;padding:12px 16px;border:1px solid #624852;background:transparent;border-radius:12px}button{cursor:pointer}button:hover,button:focus-visible{background:#492d39}button.primary{background:#ffb3ad;color:#24121a;border:0;font-weight:650}button.primary:hover{background:#ffd2c6}article{background:linear-gradient(145deg,#271c26,#1a161e);border:1px solid #493843;border-radius:24px;padding:clamp(18px,3vw,40px)}blockquote{font:normal clamp(24px,2.2vw,34px)/1.32 Georgia;margin:28px 0;min-height:6.6em}#choices{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}#choices button{font-size:16px;border-radius:30px}input{width:0;flex:1;background:#120f16}#status{display:block;letter-spacing:0;margin:14px 0 0;line-height:1.5}#listen{display:flex;align-items:center;gap:9px}a{color:inherit}#proof{letter-spacing:0;display:block;margin-top:18px;color:#ddd0d4}#mic{margin-top:12px;width:100%}button[hidden]{display:none}@media(max-width:780px){main{grid-template-columns:1fr;gap:28px;padding:24px 0}canvas{width:180px}header{padding:14px 0}blockquote{min-height:0}small,.tag,footer{font-size:13px}header small{letter-spacing:0}}
+</style>
+<header><b>◈ SIBYL</b><small>SOLVEVERSE / AUDIO FICTION</small></header>
+<main><section><canvas width=900 height=900 aria-hidden=true></canvas><div class=tag>CASE 01 &nbsp; / &nbsp; THE AIRLOCK</div><h1>The Witness Line</h1><p>A ship’s keeper. A sealed door. Four possible endings. Find out who’s on the other side.</p></section>
+<article><div class=row><span class=tag id=label>SIBYL</span><button id=listen>▷ Hear Sibyl</button></div>
+<blockquote aria-live=polite id=line></blockquote><small id=proof></small><div id=choices></div>
+<form><input maxlength=300 aria-label="Your reply" placeholder="Type your reply…" required><button class=primary>Send</button></form>
+<button id=mic hidden>Speak a reply</button><small id=status>Browser demo · Choose a reply or type your own.</small></article></main>
+<footer><a href="https://sibyl-nu.vercel.app/">Meet the original SIBYL</a><span>TWILIO VOICE AI / NPC PROTOTYPE</span><button id=reset>Restart case</button></footer>
+<script>
+/*story*/
+const $=s=>document.querySelector(s),c=$('canvas').getContext('2d')
+c.translate(450,450)
+let glow=c.createRadialGradient(0,0,5,0,0,440)
+glow.addColorStop(0,'#ffa997');glow.addColorStop(.08,'#8e394d');glow.addColorStop(.38,'#462038');glow.addColorStop(1,'#100e14')
+c.fillStyle=glow;c.fillRect(-450,-450,900,900)
+for(let i=0;i<104;i++){
+ c.beginPath()
+ for(let j=0;j<=720;j++){
+ let t=j*Math.PI/360,r=216+84*Math.sin(3*t+i*.037)+44*Math.cos(5*t-i*.035)+18*Math.sin(9*t+i*.04)
+ c.lineTo(Math.cos(t)*r,Math.sin(t)*r)
+ }
+ c.strokeStyle='rgba(255,'+(120+i)+',173,.36)';c.lineWidth=1.4;c.stroke()
+}
+for(let r of [76,371,390]){c.beginPath();c.arc(0,0,r,0,7);c.strokeStyle='#ffbbae77';c.stroke()}
+for(let i=0;i<120;i++){c.rotate(Math.PI/60);c.fillStyle='#ffcfbd';c.fillRect(370,0,i%10?4:20,2)}
+c.fillStyle='#fff2dc';c.beginPath();for(let i=0;i<8;i++){let r=i%2?13:54;c.lineTo(Math.cos(i*Math.PI/4)*r,Math.sin(i*Math.PI/4)*r)}c.fill()
+let turn,voice=false
+const synth=window.speechSynthesis,listen=$('#listen'),msg=$('#status'),input=$('input')
+if(!synth)listen.hidden=true
+function read(){synth?.cancel();if(!voice)return;const u=new SpeechSynthesisUtterance($('#line').textContent);u.lang='en-US';u.rate=.94;synth.speak(u)}
+listen.onclick=()=>{voice=!voice;listen.textContent=voice?'Mute Sibyl':'▷ Hear Sibyl';read()}
+function show({line,choices,seen=[],end}){
+ $('#line').textContent=line;$('#label').textContent=end?'CASE CLOSED':'SIBYL'
+ $('#proof').textContent=seen.map(k=>({sensor:'Sensor offline',recording:'Five knocks',reply:'Mirror response'})[k]).join('  /  ')
+ $('#choices').replaceChildren(...choices.map(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>answer(x);return b}));read()
+}
+function answer(x){input.value='';show(turn(x));msg.textContent='You · '+x}
+$('form').onsubmit=e=>{e.preventDefault();if(input.value.trim())answer(input.value.trim())}
+$('#reset').onclick=()=>{turn=session();input.value='';msg.textContent='Browser demo · Choose a reply or type your own.';show({line:opening,choices:['Check the sensor','Play the recording']})}
+$('#reset').click()
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition
+if(SR){const mic=$('#mic');mic.hidden=false;mic.onclick=()=>{synth?.cancel();const rec=new SR();rec.lang='en-US';rec.onresult=e=>answer(e.results[0][0].transcript);rec.onerror=()=>msg.textContent='Speech unavailable. Type or choose a reply.';rec.onend=()=>{mic.disabled=false;mic.textContent='Speak a reply'};mic.disabled=true;mic.textContent='Listening…';rec.start()};msg.textContent='Browser demo · Voice input may use your browser’s speech service.'}
+</script></html>
